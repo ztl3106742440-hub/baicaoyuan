@@ -136,11 +136,11 @@ function renderEssay(item, { showLegend = false, showTitle = true } = {}) {
   const text = el("div", "v8a-letter");
   text.append(letterLine(item.greeting), ...item.paragraphs.map((_, index) => essayParagraph(item, index)), letterLine(item.signoff));
   article.append(text);
-  const slots = disclosure("填槽对照");
+  const slots = disclosure("填槽对照", "v8-slot-guide");
   slots.append(el("p", "v8-route", item.logicZh));
   if (item.lessonZh) slots.append(el("p", "v8-caption", item.lessonZh));
   slots.append(slotList(item.slots.map(({ role, en, zh }) => [role, en, zh])));
-  const source = disclosure("任务来源与示例设定");
+  const source = disclosure("任务来源与示例设定", "v8-source-note");
   source.append(el("p", "v8-caption", item.disclaimer));
   if (item.kind === "past-paper") {
     source.append(el("p", "v8-caption", `交付包标注：${item.source.file}，扫描册物理第 ${item.source.page} 页。`));

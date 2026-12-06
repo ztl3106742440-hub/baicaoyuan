@@ -186,7 +186,7 @@ function essayView(course, item, { facts = [], showTitle = true } = {}) {
     slots.append(element("h5", "", paragraphLabels[index]), slotList([...unique].map(([key, value]) => [course.slotLabels[key], value])));
   });
   article.append(slots);
-  const bounds = disclosure("审题边界与材料来源");
+  const bounds = disclosure("审题边界与材料来源", "v8-source-note");
   bounds.append(element("p", "", item.riskZh));
   const table = materialFacts(facts);
   if (table) bounds.append(table);

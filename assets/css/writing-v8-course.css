@@ -14,7 +14,7 @@
 .v8-two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 1fr)); gap: 10px; align-items: start; }
 .v8-two-col > .v8-panel { margin: 0; }
 .v8-two-col + .v8-panel { margin-top: 10px; }
-.v8-en { max-width: 76ch; font: 1.12rem/1.72 var(--font-en); }
+.v8-en { font: 1.12rem/1.72 var(--font-en); overflow-wrap: anywhere; }
 .v8-fixed { color: #285e47; font-weight: 700; }
 .v8-fill { color: #175895; }
 .v8-caption, .v8-legend { color: var(--muted); font-size: .875rem; }
