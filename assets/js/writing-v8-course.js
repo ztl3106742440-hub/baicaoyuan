@@ -142,6 +142,12 @@ function segmentParagraph(lines) {
   return p;
 }
 
+function segmentLegend() {
+  const legend = element("p", "v8-legend");
+  legend.append(element("b", "v8-fixed", "绿色固定句架"), " · ", element("b", "v8-fill", "蓝色英文填充"));
+  return legend;
+}
+
 function frameSegments(lines, labels) {
   return lines.map((line) => line.map(([kind, value]) =>
     kind === "F" ? { type: "fixed", text: value } : { type: "fill", text: `[${labels[value]}]` }));
@@ -236,9 +242,7 @@ function essayView(course, item, { facts = [], showTitle = true } = {}) {
   if (showTitle && item.materialSummary) article.append(element("p", "", item.materialSummary));
   if (item.usage?.decisionZh) article.append(element("p", "", item.usage.decisionZh));
   article.append(element("p", "v8-route", item.routeZh));
-  const legend = element("p", "v8-legend");
-  legend.append(element("b", "v8-fixed", "绿色固定句架"), " · ", element("b", "v8-fill", "蓝色英文填充"));
-  article.append(legend);
+  article.append(segmentLegend());
   const text = element("div", "v8-essay-text");
   text.append(...item.paragraphs.map((paragraph, index) => essayParagraph(paragraph, index, item.mode, Boolean(course.openingStudy))));
   article.append(text);
@@ -277,9 +281,7 @@ function renderCore(course, host, register) {
   }
   route.append(steps);
   if (course.wordBudget) route.append(element("p", "v8-caption", `成篇练习 · ${course.wordBudget.range.join("–")} 词`));
-  const legend = element("p", "v8-legend");
-  legend.append(element("b", "v8-fixed", "绿色固定句架"), " · ", element("b", "v8-fill", "蓝色英文填充"));
-  route.append(legend);
+  route.append(segmentLegend());
   const bodies = element("div", "v8-two-col");
   for (const [mode, id, note] of [
     ["A", "2023", "先背到第一个情境句，再练第二层作用和综合判断。负面题可对照 2015。"],
@@ -525,10 +527,15 @@ function renderV8DTopics(course, register) {
       const example = topic.readySentences.find(({ caseId }) => caseId === item.id);
       const exampleCard = element("article", "v8-essay");
       exampleCard.dataset.v8ReadyCase = item.id;
-      exampleCard.append(element("h5", "", example.topic), element("p", "v8-route", example.routeZh));
-      for (const [title, sentence] of [["论点一", example.point1], ["论点二", example.point2], ["具体措施", example.measure]]) {
+      exampleCard.append(element("h5", "", example.topic), element("p", "v8-route", example.routeZh), segmentLegend());
+      const [, body, ending] = item.paragraphs;
+      for (const [title, sentences] of [
+        ["论点一", body.slice(1, 3)],
+        ["论点二", body.slice(3, 4)],
+        ["具体措施", ending.slice(0, 2)],
+      ]) {
         const row = element("section", "v8-argument-line");
-        row.append(element("h5", "", title), en(sentence));
+        row.append(element("h5", "", title), ...sentences.map((line) => segmentParagraph([line])));
         exampleCard.append(row);
       }
       const full = disclosure("展开完整范文", "v8-inline-example");
