@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "kaoyan-english";
-const SHELL_CACHE = `${CACHE_PREFIX}-shell-page-zoom-13`;
-const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-page-zoom-13`;
+const SHELL_CACHE = `${CACHE_PREFIX}-shell-page-zoom-14`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-page-zoom-14`;
 const scopeUrl = new URL(self.registration.scope);
 const shellPaths = [
   "./",

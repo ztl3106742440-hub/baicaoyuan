@@ -37,6 +37,8 @@ details:is(.v8-archive, .materials-archive) > summary::after { background: #e4da
 .v8-case-pager > button { min-height: max(44px, var(--page-tap-size, 44px)); white-space: nowrap; }
 .v8-case-pager[data-v8-case-pager="bottom"] { margin-top: 14px; }
 .v8-case-position { color: var(--muted); text-align: center; font-size: .875rem; }
+.v8-mode-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-block: 8px 10px; }
+.v8-mode-filters button { min-height: max(44px, var(--page-tap-size, 44px)); font-size: .9rem; }
 @container page-layout (max-width: 480px) {
   .v8-case-pager[data-v8-case-pager="top"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v8-case-pager > .essay-picker { grid-column: 1 / -1; grid-row: 1; }

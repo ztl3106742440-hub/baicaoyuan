@@ -555,13 +555,21 @@ function renderLibrary(course, { register, selectPrompt, hasPrompt, scrollToRead
   const papers = course.cases.filter((item) => item.year).sort((a, b) => b.year - a.year);
   const originals = course.cases.filter((item) => !item.year).sort((a, b) => a.priority - b.priority);
   const items = [...papers, ...originals];
+  let visible = items;
   const select = element("select", "theme-item-select");
   select.dataset.v8Picker = "";
-  for (const [title, cases] of [["历年真题", papers], ["原创模拟", originals]]) {
-    const group = element("optgroup");
-    group.label = title;
-    group.append(...cases.map((item) => new Option(caseTitle(item), item.id)));
-    select.append(group);
+  const filters = element("div", "v8-mode-filters");
+  filters.setAttribute("role", "group");
+  filters.setAttribute("aria-label", "按主体模板筛选");
+  for (const [mode, title] of [["", "全部"], ...Object.entries(modeNames)]) {
+    if (mode && !items.some((item) => item.mode === mode)) continue;
+    const button = element("button", "ghost-button", title);
+    button.type = "button";
+    button.dataset.v8ModeFilter = mode;
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-pressed") !== "true") setMode(mode);
+    });
+    filters.append(button);
   }
   const picker = createEssayPicker(select, "选择范文");
   const stage = element("div", "v8-library-stage");
@@ -569,21 +577,21 @@ function renderLibrary(course, { register, selectPrompt, hasPrompt, scrollToRead
   position.setAttribute("aria-live", "polite");
   const top = makePager("顶部", picker.root);
   const bottom = makePager("底部", position);
-  library.append(top.nav);
+  library.append(filters, top.nav);
   oldHost.classList.add("v8-synced-prompts");
   oldHost.before(library, stage);
   oldHost.after(bottom.nav);
 
   function showCase(index) {
-    const item = items[index];
+    const item = visible[index];
     if (!item) return null;
     stage.replaceChildren();
     select.selectedIndex = index;
     picker.sync();
-    position.textContent = `${index + 1} / ${items.length}`;
+    position.textContent = `${index + 1} / ${visible.length}`;
     for (const { previous, next } of [top, bottom]) {
       previous.disabled = index === 0;
-      next.disabled = index === items.length - 1;
+      next.disabled = index === visible.length - 1;
     }
     const id = v8PromptId(item);
     oldHost.hidden = !(id && hasPrompt(id));
@@ -591,6 +599,30 @@ function renderLibrary(course, { register, selectPrompt, hasPrompt, scrollToRead
     const essay = essayView(course, item);
     stage.append(essay);
     return essay;
+  }
+
+  function setMode(mode, selectedId = select.value) {
+    visible = mode ? items.filter((item) => item.mode === mode) : items;
+    for (const button of filters.children) {
+      button.setAttribute("aria-pressed", String(button.dataset.v8ModeFilter === mode));
+    }
+    select.replaceChildren();
+    for (const [title, cases] of [
+      ["历年真题", visible.filter((item) => item.year)],
+      ["原创模拟", visible.filter((item) => !item.year)],
+    ]) {
+      if (!cases.length) continue;
+      const group = element("optgroup");
+      group.label = title;
+      group.append(...cases.map((item) => new Option(caseTitle(item), item.id)));
+      select.append(group);
+    }
+    return showCase(Math.max(0, visible.findIndex((item) => item.id === selectedId)));
+  }
+
+  function openCase(item) {
+    const index = visible.indexOf(item);
+    return index >= 0 ? showCase(index) : setMode("", item.id);
   }
 
   function makePager(locationLabel, center) {
@@ -608,7 +640,7 @@ function renderLibrary(course, { register, selectPrompt, hasPrompt, scrollToRead
     button.type = "button";
     button.addEventListener("click", () => {
       const index = select.selectedIndex + step;
-      if (!items[index]) return;
+      if (!visible[index]) return;
       showCase(index);
       picker.trigger.focus({ preventScroll: true });
       scrollToReadingStart(library);
@@ -617,11 +649,11 @@ function renderLibrary(course, { register, selectPrompt, hasPrompt, scrollToRead
   }
 
   select.addEventListener("change", () => showCase(select.selectedIndex));
-  for (const [index, item] of items.entries()) register(caseKey(item), () => showCase(index));
-  showCase(Math.max(0, items.findIndex((item) => item.id === "2023")));
+  for (const item of items) register(caseKey(item), () => openCase(item));
+  setMode("", "2023");
   return (id) => {
-    const index = items.findIndex((item) => v8PromptId(item) === id);
-    if (index >= 0) showCase(index);
+    const item = items.find((candidate) => v8PromptId(candidate) === id);
+    if (item) openCase(item);
   };
 }
 
