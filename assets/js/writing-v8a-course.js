@@ -105,6 +105,19 @@ function letterLine(text) {
   return p;
 }
 
+function frameLine(frame) {
+  return english(frame.split(/(\[[^\]]+\])/gu).filter(Boolean).map((text) => ({
+    type: text.startsWith("[") ? "prepared" : "fixed", text,
+  })));
+}
+
+function caseLink(item) {
+  const link = el("a", "v8-lesson-link", `看范文 · ${item.title}`);
+  link.dataset.v8Lesson = `v8a-case-${item.id}`;
+  link.href = `?lesson=${encodeURIComponent(link.dataset.v8Lesson)}#a-prompts`;
+  return link;
+}
+
 function slotList(slots) {
   const list = el("dl", "v8-slot-list");
   for (const [role, en, zh] of slots) {
@@ -176,6 +189,9 @@ function renderCore(course, lookup) {
     steps.append(el("li", "", `${label} · ${value.replace(/[\[\]]/gu, "").replaceAll(" + ", "＋")}`));
   }
   route.append(steps, legend());
+  if (course.blueprint.shortVariants?.length) {
+    route.append(el("p", "v8-route", "先背邀请、建议、岗位招募、逐问回复。通知和推荐补记短变式。"));
+  }
   const primary = panel("两篇整背");
   const { field, select, picker } = labelledSelect("选择一篇主背范文", { essay: true });
   const models = course.studyPlan.primaryComplete.map((id) => lookup.get(id));
@@ -211,7 +227,7 @@ function renderOverview(course) {
     overview.append(list);
   } else overview.append(el("p", "", course.blueprint.note));
   const grid = el("div", "v8-two-col");
-  for (const item of course.blueprint.modules) {
+  for (const item of [...course.blueprint.modules, ...(course.blueprint.shortVariants ?? [])]) {
     const card = el("article", "v8-essay");
     card.append(el("h4", "", item.title), el("p", "", course.blueprint.principles ? item.constraints[0] : item.zh));
     grid.append(card);
@@ -223,32 +239,59 @@ function renderOverview(course) {
 function renderTemplates(course, lookup, register) {
   const guide = panel("四个功能母版");
   guide.append(el("p", "v8-caption", "按题干选择功能。推荐沿用邀请组的价值表达，欢迎沿用建议组的步骤。"), legend());
-  const grid = el("div", "v8-two-col");
-  for (const module of course.blueprint.modules) {
+  function moduleCard(module) {
     const card = el("article", "v8-essay");
     card.dataset.v8aModule = module.id;
     card.append(el("h4", "", `${module.id} · ${module.title}`), el("p", "v8-caption", module.zh));
     for (const [label, frame] of module.lines ?? [["", module.main]]) {
       if (label) card.append(el("h5", "", label));
-      const segments = frame.split(/(\[[^\]]+\])/gu).filter(Boolean).map((text) => ({
-        type: text.startsWith("[") ? "prepared" : "fixed", text,
-      }));
-      card.append(english(segments));
+      card.append(frameLine(frame));
+    }
+    if (module.openingGuide) {
+      const { principleZh, frames, bridge } = module.openingGuide;
+      const opening = panel("四个开头铺垫");
+      opening.append(el("p", "", principleZh));
+      const examples = el("div", "v8-two-col");
+      for (const frame of frames) {
+        const example = el("article", "v8-essay");
+        example.dataset.v8dOpeningCase = frame.caseId;
+        const start = frame.en.indexOf(frame.fill);
+        const highlighted = english([
+          { type: "fixed", text: frame.en.slice(0, start) },
+          { type: "prepared", text: frame.fill },
+          { type: "fixed", text: frame.en.slice(start + frame.fill.length) },
+        ]);
+        example.append(el("h5", "", frame.sceneZh), highlighted, el("p", "v8-caption", frame.zh),
+          frameLine(frame.pattern), caseLink(lookup.get(frame.caseId)));
+        examples.append(example);
+      }
+      opening.append(examples, el("h5", "", "固定衔接句"), frameLine(bridge));
+      card.append(opening);
     }
     const limits = disclosure("用法和语法限制");
     const list = el("ul");
     list.append(...module.constraints.map((text) => el("li", "", text)));
     limits.append(list);
     if (module.lines) {
-      const examples = module.related.map((id) => lookup.get(id).year).join("、");
-      card.append(el("p", "v8-caption", `对应真题示范：${examples}`));
+      const years = module.related.map((id) => lookup.get(id).year).filter(Boolean);
+      if (years.length) card.append(el("p", "v8-caption", `对应真题示范：${years.join("、")}`));
     }
     card.append(limits);
-    grid.append(card);
     register(`v8a-module-${module.id}`, () => card);
+    return card;
   }
+  const grid = el("div", "v8-two-col");
+  grid.append(...course.blueprint.modules.map(moduleCard));
   guide.append(grid);
-  updateChapter("a-templates", guide);
+  const content = document.createDocumentFragment();
+  content.append(guide);
+  if (course.blueprint.shortVariants?.length) {
+    const variants = panel("通知与推荐短变式");
+    variants.dataset.v8dShortVariants = "";
+    variants.append(...course.blueprint.shortVariants.map(moduleCard));
+    content.append(variants);
+  }
+  updateChapter("a-templates", content);
 }
 
 function renderPairStudy(pairs, lookup) {
@@ -264,8 +307,9 @@ function renderPairStudy(pairs, lookup) {
       const item = lookup.get(id);
       const card = el("article", "v8-essay");
       card.dataset.v8bExample = id;
-      card.append(el("h4", "", item.title), el("p", "v8-caption", item.taskZh), essayParagraph(item, 1),
-        el("p", "v8-route", item.lessonZh));
+      const paragraphIndices = item.module === "C-event" ? [0, 1, 2] : item.module === "A-recommend" ? [0, 1] : [1];
+      card.append(el("h4", "", item.title), el("p", "v8-caption", item.taskZh),
+        ...paragraphIndices.map((index) => essayParagraph(item, index)), el("p", "v8-route", item.lessonZh));
       return card;
     }));
   };
@@ -324,10 +368,34 @@ function renderScenes(course, register) {
     register(`v8a-scene-${scene.id}`, () => card);
   }
   box.append(grid);
-  updateChapter("a-topics", box);
+  const content = document.createDocumentFragment();
+  if (course.alignedPhraseBank?.length) {
+    const phrases = panel("按功能槽位选短语");
+    phrases.dataset.v8dPhraseBank = "";
+    const groups = new Map();
+    for (const phrase of course.alignedPhraseBank) {
+      if (!groups.has(phrase.topic)) groups.set(phrase.topic, []);
+      groups.get(phrase.topic).push(phrase);
+    }
+    const { field, select } = labelledSelect("主题");
+    select.append(...[...groups.keys()].map((topic) => new Option(topic, topic)));
+    const stage = el("div", "v8a-stage");
+    const choose = (topic = select.value) => {
+      select.value = topic;
+      stage.replaceChildren(slotList(groups.get(topic).map(({ slot, en, zh }) => [slot, en, zh])));
+      return phrases;
+    };
+    select.addEventListener("change", () => choose());
+    for (const topic of groups.keys()) register(`v8a-phrases-${topic}`, () => choose(topic));
+    phrases.append(field, stage);
+    choose();
+    content.append(phrases);
+  }
+  content.append(box);
+  updateChapter("a-topics", content);
 }
 
-function renderLibrary(course, { register, createReviewControl, entryIndex }) {
+function renderLibrary(course, { register, createReviewControl, entryIndex, scrollToReadingStart }) {
   const library = panel("按题选范文");
   const select = el("select", "theme-item-select");
   select.dataset.v8aPicker = "";
@@ -342,6 +410,14 @@ function renderLibrary(course, { register, createReviewControl, entryIndex }) {
   const pager = el("div", "v8a-pager");
   pager.append(previous, picker.root, next);
   const stage = el("div", "v8-library-stage");
+  const footer = el("nav", "v8-case-pager");
+  footer.dataset.v8CasePager = "bottom";
+  footer.setAttribute("aria-label", "小作文篇尾翻篇");
+  const bottomPrevious = el("button", "entity-page-button", "上一篇");
+  const bottomNext = el("button", "entity-page-button", "下一篇");
+  bottomPrevious.type = bottomNext.type = "button";
+  const bottomPosition = el("span", "v8-case-position");
+  footer.append(bottomPrevious, bottomPosition, bottomNext);
   const { field, select: filter } = labelledSelect("交际功能");
   const grouped = course.format === V8B_FORMAT;
   if (grouped) {
@@ -350,7 +426,7 @@ function renderLibrary(course, { register, createReviewControl, entryIndex }) {
     filter.append(new Option("全部功能", ""), ...Object.entries(v8bFunctions).map(([id, title]) => new Option(title, id)));
     library.append(field);
   }
-  library.append(pager, position, stage);
+  library.append(pager, position, stage, footer);
   updateChapter("a-prompts", library);
   const papers = course.cases.filter((item) => item.year).sort((a, b) => b.year - a.year);
   const originals = course.cases.filter((item) => !item.year);
@@ -362,9 +438,9 @@ function renderLibrary(course, { register, createReviewControl, entryIndex }) {
     if (!sample) return;
     select.selectedIndex = index;
     picker.sync();
-    previous.disabled = index === 0;
-    next.disabled = index === visible.length - 1;
-    position.textContent = `第 ${index + 1} / ${visible.length} 篇`;
+    previous.disabled = bottomPrevious.disabled = index === 0;
+    next.disabled = bottomNext.disabled = index === visible.length - 1;
+    position.textContent = bottomPosition.textContent = `第 ${index + 1} / ${visible.length} 篇`;
     const essay = renderEssay(sample, { showLegend: true });
     const matched = entryIndex.get(sample.matchedExistingPromptId);
     if (matched?.examPart === "A") essay.append(createReviewControl(matched));
@@ -390,6 +466,13 @@ function renderLibrary(course, { register, createReviewControl, entryIndex }) {
   select.addEventListener("change", () => show(select.selectedIndex));
   previous.addEventListener("click", () => show(select.selectedIndex - 1));
   next.addEventListener("click", () => show(select.selectedIndex + 1));
+  function turnFromEnd(step) {
+    if (!show(select.selectedIndex + step)) return;
+    picker.trigger.focus({ preventScroll: true });
+    scrollToReadingStart(library);
+  }
+  bottomPrevious.addEventListener("click", () => turnFromEnd(-1));
+  bottomNext.addEventListener("click", () => turnFromEnd(1));
   filter.addEventListener("change", () => refresh(select.value));
   for (const item of ordered) register(`v8a-case-${item.id}`, () => {
     const index = visible.findIndex((row) => row.id === item.id);
@@ -411,14 +494,18 @@ export function renderV8ACourse(course, options) {
 }
 
 export function v8aSearchItems(course) {
-  const version = course.format === V8B_FORMAT ? "V8B" : "V8A";
+  const version = course.version ?? "V8A";
   const search = (section, id, title, summary, input, type) => ({
     part: "A", anchor: `a-${section}`, overlayChapterId: `v8a-${id}`, title, summary, type,
     searchText: `${title} ${input}`.toLocaleLowerCase("zh-CN"),
   });
   return [
-    ...course.blueprint.modules.map((item) =>
-      search("templates", `module-${item.id}`, item.title, item.zh, item.lines?.flat().join(" ") ?? item.main, "功能母版")),
+    ...[...course.blueprint.modules, ...(course.blueprint.shortVariants ?? [])].map((item) =>
+      search("templates", `module-${item.id}`, item.title, item.zh,
+        item.openingGuide ? JSON.stringify(item.openingGuide) + " " + item.lines.flat().join(" ") : item.lines?.flat().join(" ") ?? item.main, "功能母版")),
+    ...[...new Set((course.alignedPhraseBank ?? []).map(({ topic }) => topic))].map((topic) =>
+      search("topics", `phrases-${topic}`, topic, "按功能槽位填入的中英短语",
+        JSON.stringify(course.alignedPhraseBank.filter((phrase) => phrase.topic === topic)), "主题词块")),
     ...course.scenes.map((scene) =>
       search("topics", `scene-${scene.id}`, scene.name, "场景英文填充", JSON.stringify(scene), "主题素材")),
     ...course.cases.map((item) =>

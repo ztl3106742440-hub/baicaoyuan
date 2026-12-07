@@ -1,12 +1,12 @@
 {
   "appVersion": "0.5.0",
-  "cacheVersion": "writing-0.5.0-e42f545d4e37acef",
-  "generatedAt": "2026-11-23T11:22:07.860Z",
+  "cacheVersion": "writing-0.5.0-4ab578671ed108c5",
+  "generatedAt": "2026-12-07T06:46:47.985Z",
   "mode": "preview",
   "schemaVersion": 1,
-  "writingContentVersion": 10,
+  "writingContentVersion": 11,
   "writingData": {
-    "bytes": 1266252,
+    "bytes": 1493064,
     "entryCount": 92,
     "kindCounts": {
       "expression": 40,
@@ -24,7 +24,7 @@
       "baicaoyuan-writing-v8-unified-essay-course",
       "baicaoyuan-writing-v8b-high-retention-application-course"
     ],
-    "sha256": "e42f545d4e37acefb24418ab34648c0be91e50cc018e33756a39a4587999588c",
-    "url": "data/writing.preview.e42f545d4e37acefb24418ab34648c0be91e50cc018e33756a39a4587999588c.json"
+    "sha256": "4ab578671ed108c56943eb8c59844917d4d2f089831b24c2662f49c68d7a1848",
+    "url": "data/writing.preview.4ab578671ed108c56943eb8c59844917d4d2f089831b24c2662f49c68d7a1848.json"
   }
 }

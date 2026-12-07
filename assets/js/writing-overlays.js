@@ -594,6 +594,7 @@ export function renderWritingOverlays({ overlays = [], part, entryIndex, renderT
         register: (id, activate) => lessonActivators.set(id, activate),
         createReviewControl,
         entryIndex,
+        scrollToReadingStart,
       });
       return null;
     }

@@ -855,7 +855,7 @@ function configureSidebar() {
 function configureLearningUtilities() {
   const main = document.querySelector("#mainContent");
   const seenDetails = new WeakSet();
-  const collapsedByDefault = "details:is(.v8-archive, .materials-archive, .v8-slot-guide, .v8-source-note, .v8-template-comparison)";
+  const collapsedByDefault = "details:is(.v8-archive, .materials-archive, .v8-slot-guide, .v8-source-note, .v8-template-comparison, .v8-inline-example)";
   let autoExpand = true;
 
   function initializeDetails(node) {

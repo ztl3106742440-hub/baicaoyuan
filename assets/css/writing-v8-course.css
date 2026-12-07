@@ -59,7 +59,7 @@ details:is(.v8-archive, .materials-archive) > summary::after { background: #e4da
 .v8-slot-list { display: grid; grid-template-columns: minmax(65px, .36fr) minmax(0, 1fr); gap: 6px 9px; margin: 6px 0 12px; }
 .v8-slot-list dt { color: var(--accent-strong); font-size: .85rem; font-weight: 650; }
 .v8-slot-list dd { margin: 0; font: 1rem/1.58 var(--font-en); }
-.v8-slot-list dd[lang="en"] { color: var(--ink); }
+.v8-slot-meaning { display: block; color: var(--muted); font: .875rem/1.5 var(--font-ui); }
 .v8-links { display: flex; flex-wrap: wrap; gap: 5px 16px; }
 .v8-lesson-link {
   display: inline-flex;
