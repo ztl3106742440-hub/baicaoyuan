@@ -133,7 +133,7 @@ function en(text) {
   return p;
 }
 
-function segmentParagraph(lines) {
+export function segmentParagraph(lines) {
   const p = en();
   for (const [index, line] of lines.entries()) {
     if (index) p.append(" ");
@@ -142,7 +142,7 @@ function segmentParagraph(lines) {
   return p;
 }
 
-function segmentLegend() {
+export function segmentLegend() {
   const legend = element("p", "v8-legend");
   legend.append(element("b", "v8-fixed", "绿色固定句架"), " · ", element("b", "v8-fill", "蓝色英文填充"));
   return legend;

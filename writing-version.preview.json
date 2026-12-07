@@ -1,12 +1,12 @@
 {
   "appVersion": "0.5.0",
-  "cacheVersion": "writing-0.5.0-4ab578671ed108c5",
-  "generatedAt": "2026-12-07T06:46:47.985Z",
+  "cacheVersion": "writing-0.5.0-350a2608083db01b",
+  "generatedAt": "2026-12-07T11:32:15.430Z",
   "mode": "preview",
   "schemaVersion": 1,
-  "writingContentVersion": 11,
+  "writingContentVersion": 12,
   "writingData": {
-    "bytes": 1493064,
+    "bytes": 1759490,
     "entryCount": 92,
     "kindCounts": {
       "expression": 40,
@@ -14,7 +14,7 @@
       "template": 7,
       "topic": 17
     },
-    "overlayCount": 7,
+    "overlayCount": 8,
     "overlayFormats": [
       "baicaoyuan-v7-study-overlay",
       "baicaoyuan-v7.1-prompt-literacy-overlay",
@@ -22,9 +22,10 @@
       "baicaoyuan-writing-review-overlay",
       "baicaoyuan-writing-part-b-materials-overlay",
       "baicaoyuan-writing-v8-unified-essay-course",
-      "baicaoyuan-writing-v8b-high-retention-application-course"
+      "baicaoyuan-writing-v8b-high-retention-application-course",
+      "baicaoyuan-writing-v8d-prediction-practice"
     ],
-    "sha256": "4ab578671ed108c56943eb8c59844917d4d2f089831b24c2662f49c68d7a1848",
-    "url": "data/writing.preview.4ab578671ed108c56943eb8c59844917d4d2f089831b24c2662f49c68d7a1848.json"
+    "sha256": "350a2608083db01bb7874a9e4bdb90d60fd6f5183e8af35c498e8fd1011a7290",
+    "url": "data/writing.preview.350a2608083db01bb7874a9e4bdb90d60fd6f5183e8af35c498e8fd1011a7290.json"
   }
 }

@@ -1,0 +1,50 @@
+#a-predictions, #b-predictions {
+  --section-tone: color-mix(in srgb, var(--surface) 68%, var(--interactive-soft));
+  --section-accent: var(--interactive);
+}
+
+.prediction-filters, .prediction-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 8px;
+}
+.prediction-filters { margin-block: 8px 12px; }
+.prediction-filters select { grid-area: auto; }
+.prediction-library [data-prediction-toggle] { margin-block: 10px 0; }
+.prediction-supplements { margin-top: 12px; }
+.prediction-stage { margin-block: 12px; }
+.prediction-case h3 { margin: 0 0 6px; font: 650 1.35rem/1.4 var(--font-display); }
+.prediction-case h4 { margin: 0 0 6px; line-height: 1.4; }
+.prediction-material { margin-top: 12px; }
+.prediction-figures { grid-template-columns: repeat(auto-fit, minmax(min(100%, 395px), 1fr)); margin-block: 8px; align-items: start; }
+.prediction-panels { grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr)); }
+.prediction-panels > :only-child { width: min(100%, 480px); }
+.prediction-figure {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(5px, 1.1vw, 12px);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: #fcfcf8;
+  color: #243d34;
+}
+.prediction-figure figcaption { margin: 3px 4px 5px; font-weight: 700; }
+.prediction-drawing { display: block; width: 100%; height: auto; }
+.prediction-table { contain: inline-size; }
+.prediction-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.prediction-table :is(caption, th, td) { padding: 5px 7px; text-align: start; overflow-wrap: anywhere; }
+.prediction-table :is(th, td) { border-top: 1px solid var(--rule); }
+.prediction-table caption { color: var(--muted); }
+.prediction-dialogue { margin: 0 4px; font-size: .9rem; }
+.prediction-sources { margin-block: 12px; }
+.prediction-source-line { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
+.prediction-source-line .v8-lesson-link { overflow-wrap: anywhere; }
+.prediction-lines { white-space: pre-line; }
+.prediction-essay-body { margin-block: 8px 12px; }
+.prediction-answer .v8-slot-guide { margin-top: 10px; }
+.prediction-steps { padding-inline-start: 1.3em; }
+
+@container page-layout (max-width: 480px) {
+  .prediction-pager[data-prediction-pager="top"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prediction-pager > .essay-picker { grid-column: 1 / -1; grid-row: 1; }
+}

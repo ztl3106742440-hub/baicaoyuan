@@ -1,6 +1,6 @@
 const CACHE_PREFIX = "kaoyan-english";
-const SHELL_CACHE = `${CACHE_PREFIX}-shell-page-zoom-15`;
-const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-page-zoom-15`;
+const SHELL_CACHE = `${CACHE_PREFIX}-shell-page-zoom-16`;
+const RUNTIME_CACHE = `${CACHE_PREFIX}-runtime-page-zoom-16`;
 const scopeUrl = new URL(self.registration.scope);
 const shellPaths = [
   "./",
@@ -20,6 +20,7 @@ const shellPaths = [
   "./assets/css/writing.css",
   "./assets/css/writing-v8-course.css",
   "./assets/css/writing-v8a-course.css",
+  "./assets/css/writing-predictions.css",
   "./assets/css/vocabulary.css",
   "./assets/css/study-materials.css",
   "./assets/css/page-zoom.css",
@@ -40,6 +41,8 @@ const shellPaths = [
   "./assets/js/writing-v8-course.js",
   "./assets/js/writing-v8a-course.js",
   "./assets/js/writing-v8b-data.js",
+  "./assets/js/writing-predictions.js",
+  "./assets/js/writing-predictions-data.js",
   "./assets/js/writing-overlays.js",
   "./assets/js/writing-theme-body.js",
   "./assets/js/writing-app.js",

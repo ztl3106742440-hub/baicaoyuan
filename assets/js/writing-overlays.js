@@ -3,6 +3,8 @@ import { REVIEW_FORMAT, renderReviewAppendix, renderReviewCore, reviewSearchItem
 import { PART_B_MATERIALS_FORMAT, partBMaterialsSearchItems, renderPartBMaterials } from "./writing-part-b-materials.js";
 import { getV8Course, renderV8Course, v8SearchItems } from "./writing-v8-course.js";
 import { getPartACourse, renderV8ACourse, v8aSearchItems } from "./writing-v8a-course.js";
+import { getPredictionCourse } from "./writing-predictions-data.js";
+import { predictionSearchItems, renderPredictions } from "./writing-predictions.js";
 import {
   THEME_BODY_FORMAT,
   activateThemeBodyLesson,
@@ -553,8 +555,9 @@ export function activateWritingOverlayLesson(chapterId) {
 }
 
 export function writingOverlaySearchItems(overlays, part) {
+  const predictions = predictionSearchItems(getPredictionCourse(overlays), part);
   const partACourse = part === "A" ? getPartACourse(overlays) : null;
-  if (partACourse) return v8aSearchItems(partACourse);
+  if (partACourse) return [...v8aSearchItems(partACourse), ...predictions];
   const v8 = part === "B" ? getV8Course(overlays) : null;
   const literacy = overlays.find((overlay) => overlay.format === PROMPT_LITERACY_FORMAT);
   const themeBody = overlays.find((overlay) => overlay.format === THEME_BODY_FORMAT);
@@ -582,11 +585,16 @@ export function writingOverlaySearchItems(overlays, part) {
   }
   result.push(...themeBodySearchItems(themeBody, part));
   if (part === "B" && !v8) result.push(...partBMaterialsSearchItems(overlays.find((overlay) => overlay.format === PART_B_MATERIALS_FORMAT)));
-  return result;
+  return [...result, ...predictions];
 }
 
 export function renderWritingOverlays({ overlays = [], part, entryIndex, renderTemplateCard, selectPrompt, createReviewControl, scrollToReadingStart }) {
   lessonActivators.clear();
+  const predictions = getPredictionCourse(overlays);
+  if (predictions) renderPredictions(predictions, part, {
+    register: (id, activate) => lessonActivators.set(id, activate),
+    scrollToReadingStart,
+  });
   if (part === "A") {
     const partACourse = getPartACourse(overlays);
     if (partACourse) {
