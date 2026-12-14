@@ -235,7 +235,7 @@ function configureSidebar() {
 function configureLearningUtilities() {
   for (const [id, open] of [["expandAllContent", true], ["collapseAllContent", false]]) {
     document.getElementById(id).addEventListener("click", () => {
-      for (const details of lessonHost.querySelectorAll("details")) details.open = open;
+      for (const details of lessonHost.querySelectorAll(".active-chapter details")) details.open = open;
       if (isNarrow()) setDrawer(false);
     });
   }
@@ -296,8 +296,8 @@ function resolveLesson(id) {
 
 function chapterFor(id) {
   if (currentPartSections.some((section) => section.id === id)) return id;
-  if (/(?:topics|expressions)$/u.test(id)) return `${part.toLowerCase()}-topics`;
-  if (/(?:prompts|predictions)$/u.test(id)) return `${part.toLowerCase()}-prompts`;
+  if (/(?:topics|expressions)$/u.test(id)) return `${part.toLowerCase()}-predictions`;
+  if (/prompts$/u.test(id)) return `${part.toLowerCase()}-prompts`;
   return currentPartSections[0]?.id;
 }
 
@@ -337,7 +337,7 @@ function showLocation({ initial = false } = {}) {
       location.replace(`../part-${entry.examPart.toLowerCase()}/?entry=${encodeURIComponent(entryId)}`);
       return;
     }
-    const section = { prompt: "prompts", topic: "topics", expression: "topics", template: "templates" }[entry.kind];
+    const section = { prompt: "prompts", topic: "predictions", expression: "predictions", template: "templates" }[entry.kind];
     const revisedId = entry.kind === "prompt" && entry.year ? `${part.toLowerCase()}-${entry.year}` : null;
     showChapter(`${part.toLowerCase()}-${section}`, { lessonId: revisedId });
     return;
@@ -368,6 +368,10 @@ function configureChapterNavigation() {
   });
   chapterBrowser.append(previous, status, next);
   contentStatus.insertAdjacentElement("afterend", chapterBrowser);
+  const column = appBar.closest(".main-column");
+  const trackChapterHeight = () => column.style.setProperty("--chapter-browser-offset", chapterBrowser.offsetHeight + "px");
+  trackChapterHeight();
+  new ResizeObserver(trackChapterHeight).observe(chapterBrowser);
 
   for (const link of document.querySelectorAll('#sectionNav a[href^="#"]')) {
     link.addEventListener("click", (event) => {
@@ -376,12 +380,6 @@ function configureChapterNavigation() {
       showChapter(link.hash.slice(1), { updateHistory: true, focus: true });
     });
   }
-  document.querySelector(".writing-reader").addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-final-sprint-lesson]");
-    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    showChapter(link.hash.slice(1), { updateHistory: true, focus: true, lessonId: link.dataset.finalSprintLesson });
-  });
   addEventListener("popstate", () => showLocation());
 }
 
@@ -581,6 +579,10 @@ async function initialize() {
     currentPartSections = mountFinalSprint(lessonHost, finalSprint, {
       part,
       originalPaper,
+      onLibraryNavigate: (reader) => {
+        focusHeading(reader.querySelector("h3"));
+        scrollToReadingStart(reader);
+      },
       reviewControl: (item) => {
         const entry = paperEntries.get(item.year);
         return entry ? createReviewControl(entry) : null;
