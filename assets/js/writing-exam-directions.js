@@ -30,7 +30,7 @@ const partATasks = {
   2022: "Email a professor at a British university. Invite the professor to organize a student team for an international innovation contest at your university.",
   2023: "Write a notice seeking one student to assist Professor Smith with a research project about sports activities on campus. Explain the job duties and what applicants need to qualify.",
   2024: "Reply to Paul, an international student who has a class assignment to give an oral report about an ancient Chinese scientist. He asks for advice on preparing the report.",
-  2025: "Reply to your classmate Paul about the young craftspeople invited to demonstrate innovative crafts on campus. He wants to know what they will show and how he can help with preparations.",
+  2025: "Reply to your classmate Paul. Say what innovative craft-making the invited young craftspeople will demonstrate on campus and how he can help with preparations.",
   2026: "Reply to your friend Paul about the handwritten letters from Chinese families that you recently shared. He asks to learn more about the letters and wants to know if they are on public display.",
 };
 
@@ -50,6 +50,10 @@ const partBMaterials = {
   2025: ["the table", "每百户家电拥有量（空调／洗衣机／冰箱，单位：台）：2014 年 75.2／83.7／85.5；2017 年 96.1／91.7／95.3；2020 年 117.7／96.7／101.8；2023 年 145.9／98.2／103.4。"],
   2026: ["both charts", "接受程度：完全接受 39.3%、部分接受 32.8%、不接受 27.9%。首要关注点图列出安全 46.3%、价格 24.9%、便利 10.7%。"],
 };
+
+export function examPaperUrl(year) {
+  return papers[year] ?? null;
+}
 
 function element(tag, className, text) {
   const node = document.createElement(tag);

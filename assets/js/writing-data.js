@@ -32,19 +32,11 @@ export async function loadWritingData() {
       failures.push(`${mode}: ${error.message}`);
     }
   }
-  try {
-    const dataUrl = new URL("demo/writing-demo.json", ROOT_URL);
-    const bundle = await fetchJson(dataUrl);
-    if (!isBundle(bundle)) throw new Error("invalid demo bundle");
-    return { bundle, mode: "demo", dataUrl: dataUrl.href, failures };
-  } catch (error) {
-    failures.push(`demo: ${error.message}`);
-    return {
-      bundle: { schemaVersion: 1, writingContentVersion: null, entries: [], index: {} },
-      mode: "empty",
-      failures,
-    };
-  }
+  return {
+    bundle: { schemaVersion: 1, writingContentVersion: null, entries: [], index: {} },
+    mode: "empty",
+    failures,
+  };
 }
 
 export function entriesForPart(entries, part) {
