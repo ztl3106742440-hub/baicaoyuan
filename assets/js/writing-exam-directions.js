@@ -1,6 +1,7 @@
 // English summaries are paraphrases. Paper links open the published question and its materials.
 const papers = {
-  2010: "https://kaoyan.eol.cn/fu_xi/yingyu/201209/t20120912_843027_5.shtml",
+  2010: "https://yz.chsi.com.cn/kyzx/en/201001/20100113/61652731-7.html",
+  2011: "https://kaoyan.eol.cn/fu_xi/yingyu/201312/t20131219_1054530_12.shtml",
   2012: "https://static.zmxiaodao.com/downloads/2012-eng1.pdf?v=3268b3d72a#page=14",
   2013: "https://file.koolearn.com/20140711/14050465247144.pdf#:~:text=upcoming%20English%20speech%20contest",
   2014: "https://yuekao-miniapp.oss-cn-shanghai.aliyuncs.com/okaoyanHome/general-real/%E8%8B%B1%E8%AF%AD/2014%E8%8B%B1%E8%AF%AD%E4%B8%80%E8%80%83%E7%A0%94%E7%9C%9F%E9%A2%98%E5%8F%8A%E7%AD%94%E6%A1%88%E8%A7%A3%E6%9E%90.pdf#page=14",
@@ -14,12 +15,13 @@ const papers = {
   2022: "https://static.zmxiaodao.com/downloads/2022-eng1.pdf?v=febc00c535#page=14",
   2023: "https://static.zmxiaodao.com/downloads/2023-eng1.pdf?v=70b4b73a7e#page=14",
   2024: "https://ac-wiki.org/general-skills/study/assets/2024-201.pdf#page=14",
-  2025: "https://static.zmxiaodao.com/downloads/2025-eng1.pdf?v=c573a2c3d7#page=14",
+  2025: "https://static.kaoyan.cn/file/question/2025/11/05/a6dad363f8fcb1e62a1920e7a8bbe82d.pdf#page=15",
   2026: "https://static.zmxiaodao.com/downloads/2026-eng1.pdf?v=a1bed25304#page=14",
 };
 
 const partATasks = {
   2010: "Draft a notice on behalf of the Postgraduates’ Association seeking volunteers for an international conference about globalization. State what applicants need to qualify and add any other relevant information.",
+  2011: "Write to a friend, recommend a movie you particularly like, and explain your reasons.",
   2013: "Email a foreign teacher at your college to invite them to judge the upcoming English speech contest.",
   2014: "Write a letter to your university president. Suggest ways to improve students’ physical condition and include any details you think are necessary.",
   2015: "You are organizing a club reading session. Email club members to recommend a book and explain your reasons for choosing it.",
@@ -36,6 +38,7 @@ const partATasks = {
 
 const partBMaterials = {
   2010: ["the drawing", "火锅里放着多种中外文化元素。"],
+  2011: ["the drawing", "两名游客在船上游玩，随手将垃圾丢进湖里。"],
   2012: ["the drawing", "瓶子倒了，水洒出一部分。一个人关注失去的水，另一个人庆幸还有水。"],
   2014: ["the drawing", "前一幅情景中母亲牵着年幼的女儿，后一幅情景中长大后的女儿搀扶年老的母亲。"],
   2015: ["the drawing", "四名朋友围桌聚餐，各自看手机。"],
@@ -84,7 +87,7 @@ export function createExamDirections(year, part) {
   box.append(element("p", "exam-directions-label", "Directions · 英文题意整理"), english);
   const sheet = Number(year) <= 2012 ? "答题纸 2" : "答题卡";
   const signature = Number(year) === 2010 ? "Postgraduates’ Association" : "Li Ming";
-  const noAddress = [2013, 2014].includes(Number(year)) ? " · 不写地址" : "";
+  const noAddress = [2011, 2013, 2014].includes(Number(year)) ? " · 不写地址" : "";
   box.append(element("p", "exam-directions-format", part === "A"
     ? `约 100 词 · 10 分 · 写在${sheet}上 · 署名 ${signature}${noAddress}`
     : `160–200 词 · 20 分 · 写在${sheet}上`));

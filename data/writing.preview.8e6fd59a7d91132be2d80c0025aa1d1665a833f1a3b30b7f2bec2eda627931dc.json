@@ -1554,7 +1554,7 @@
       "title": "A3｜回复信：逐问回应—给事实—补帮助"
     }
   ],
-  "generatedAt": "2026-12-14T12:43:09.560Z",
+  "generatedAt": "2026-12-14T12:47:19.859Z",
   "index": {
     "expressionIds": [
       "we-chart-cautious-inference",
@@ -3594,7 +3594,7 @@
               "Regarding your question about the programme, young craftspeople will turn traditional paper-cutting designs into modern greeting cards. What makes this event particularly worthwhile is the chance to observe traditional techniques at close range. As for your possible contribution, we would appreciate your help in preparing display boards and translating workshop instructions into English.",
               "Should you wish to discuss the arrangements beforehand, I would be happy to send you the programme outline. Please let me know what would suit you."
             ],
-            "routeZh": "先回答节目，再答迎接访客和英语说明。",
+            "routeZh": "先说明青年工匠展示什么，再写 Paul 能协助的筹备工作。",
             "signoff": "Best regards,\nLi Ming",
             "source": "百草园 V8D 离线审阅（原真题任务摘要；新版原创范文）",
             "taskZh": "回复同学 Paul，介绍青年工匠将在校园展示的创新手工制作，并说明他能参与哪些准备工作。",
@@ -8852,5 +8852,5 @@
     }
   ],
   "schemaVersion": 1,
-  "writingContentVersion": 13
+  "writingContentVersion": 14
 }

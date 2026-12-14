@@ -1,12 +1,12 @@
 {
   "appVersion": "0.5.0",
-  "cacheVersion": "writing-0.5.0-985afa8cbbf6fb54",
-  "generatedAt": "2026-12-14T12:43:09.560Z",
+  "cacheVersion": "writing-0.5.0-8e6fd59a7d91132b",
+  "generatedAt": "2026-12-14T12:47:19.859Z",
   "mode": "preview",
   "schemaVersion": 1,
-  "writingContentVersion": 13,
+  "writingContentVersion": 14,
   "writingData": {
-    "bytes": 334013,
+    "bytes": 334034,
     "entryCount": 92,
     "kindCounts": {
       "expression": 40,
@@ -18,7 +18,7 @@
     "overlayFormats": [
       "baicaoyuan-writing-final-sprint"
     ],
-    "sha256": "985afa8cbbf6fb54c28bd782fb615b8f2c55575243c63db5d3c23da12c061561",
-    "url": "data/writing.preview.985afa8cbbf6fb54c28bd782fb615b8f2c55575243c63db5d3c23da12c061561.json"
+    "sha256": "8e6fd59a7d91132be2d80c0025aa1d1665a833f1a3b30b7f2bec2eda627931dc",
+    "url": "data/writing.preview.8e6fd59a7d91132be2d80c0025aa1d1665a833f1a3b30b7f2bec2eda627931dc.json"
   }
 }

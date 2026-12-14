@@ -21,8 +21,8 @@ async function loadFromManifest(fileName, mode) {
 
 export async function loadWritingData() {
   const attempts = [
-    ["writing-version.json", "release"],
     ["writing-version.preview.json", "preview"],
+    ["writing-version.json", "release"],
   ];
   const failures = [];
   for (const [fileName, mode] of attempts) {
